@@ -1,7 +1,9 @@
 package il.ac.tau.cs.software1.bigram;
 import java.io.File;
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -141,7 +143,32 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        String vocabName = fileName + VOC_FILE_SUFFIX;
+        String countsName = fileName + COUNTS_FILE_SUFFIX;
+        File vocabFile = new File(vocabName);
+        File countsFile = new File(countsName);
+        try (BufferedWriter vocabWriter = new BufferedWriter(new FileWriter(vocabFile))) {
+            int vocabLength = mVocabulary.length;
+            vocabWriter.write(vocabLength + " words\n");
+            for (int i = 0; i < vocabLength; i++) {
+                vocabWriter.write(i + "," + mVocabulary[i] + "\n");
+            }
+        }
+        try (BufferedWriter countsWriter = new BufferedWriter(new FileWriter(countsFile))) {
+            int countsLength = mBigramCounts.length;
+            boolean hasWrittenCount = false;
+            for (int i = 0; i < countsLength; i++) {
+                for (int j = 0; j < countsLength; j++) {
+                    if (mBigramCounts[i][j] > 0) {
+                        countsWriter.write(i + "," + j + ":" + mBigramCounts[i][j] + "\n");
+                        hasWrittenCount = true;
+                    }
+                }
+            }
+            if (!hasWrittenCount) {
+                countsWriter.write("\n");
+            }
+        }
     }
 
     /*
