@@ -103,13 +103,9 @@ public class BigramModel {
                 }
             }
         }
-        if (vocabSize >=0){
-            String[] finalVocab = new String[vocabSize];
-            System.arraycopy(tempVocab, 0, finalVocab, 0, vocabSize);
-            return finalVocab;
-        }
-        
-        return null;
+        String[] finalVocab = new String[vocabSize];
+        System.arraycopy(tempVocab, 0, finalVocab, 0, vocabSize);
+        return finalVocab;
     }
 
     /*
